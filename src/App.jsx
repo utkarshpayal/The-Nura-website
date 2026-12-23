@@ -26,6 +26,7 @@ const Blog = lazy(() => import('./pages/Blog'));
 const BlogPost = lazy(() => import('./pages/BlogPost'));
 const DeleteAccount = lazy(() => import('./pages/DeleteAccount'));
 const NotFound = lazy(() => import('./pages/NotFound'));
+const Together = lazy(() => import('./pages/Together'));
 
 /**
  * Every route, without a router: the browser wraps it in BrowserRouter
@@ -61,6 +62,9 @@ export function AppRoutes() {
           <Route path="/hipaa" element={<Hipaa />} />
           {/* Intentionally not linked from Nav/Footer — reachable only by direct URL. */}
           <Route path="/account/delete" element={<DeleteAccount />} />
+          {/* Nura Together, the couples party game (linked from Nav and Footer; noindex, no prerendered text). */}
+          <Route path="/together" element={<Together />} />
+          <Route path="/together/:code" element={<Together />} />
           {/* Catch-all: anything unmatched renders a friendly 404 instead of a blank page. */}
           <Route path="*" element={<NotFound />} />
         </Routes>
