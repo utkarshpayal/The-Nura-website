@@ -11,6 +11,7 @@ const LINKS = [
   { to: '/diagnostics', label: 'Diagnostics' },
   { to: '/pricing', label: 'Pricing' },
   { to: '/blog', label: 'Blog' },
+  { to: '/together', label: 'Together' },
   { to: '/privacy', label: 'Privacy' },
   { to: '/download', label: 'Download' },
 ];

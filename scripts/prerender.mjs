@@ -59,8 +59,9 @@ async function write(url, file = fileFor(url)) {
 await fs.writeFile(path.join(dist, '_shell.html'), template);
 
 // /app only bounces a shared link into the app (it reads window while
-// rendering): it gets the plain app, kept out of search results.
-const CLIENT_ONLY = new Set(['/app']);
+// rendering) and /together is a live game over a socket: both get the plain
+// app, kept out of search results.
+const CLIENT_ONLY = new Set(['/app', '/together']);
 const noindexShell = template.replace('</head>', '    <meta name="robots" content="noindex" />\n  </head>');
 
 const staticRoutes = Object.keys(server.PAGES);

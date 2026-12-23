@@ -505,7 +505,7 @@ textarea:focus {
   display: none;
 }
 
-/* 1000px rather than 900: with Blog added, seven links plus the logo and
+/* 1000px rather than 900: with Blog and Together added, eight links plus the logo and
    CTA no longer fit a 900px-wide desktop row. */
 @media (max-width: 1000px) {
   .nav-desktop-links {
