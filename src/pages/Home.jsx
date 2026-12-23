@@ -16,7 +16,7 @@ import usePageSeo from '../hooks/usePageSeo';
 const trustPoints = [
   'Reviewed with OB-GYNs',
   'Encrypted & private',
-  '11+ languages',
+  'Articles in 11 languages',
   '24/7 AI health assistant',
 ];
 
@@ -83,7 +83,7 @@ const featureCards = [
       </svg>
     ),
     title: 'Gynaecologist consultations',
-    body: 'Book chat, audio, or video consultations with verified clinicians directly in the app, with secure payments.',
+    body: 'Book private video consultations, with chat, with registered gynaecologists directly in the app, with secure payments.',
   },
   {
     bg: 'var(--amber-tint)',
@@ -95,7 +95,7 @@ const featureCards = [
     ),
     title: 'Documents & report chat',
     badge: 'Premium',
-    body: 'Store lab results and prescriptions securely, then ask your reports questions in plain language, in any of 11+ languages.',
+    body: 'Store lab results and prescriptions securely, then ask your reports questions in plain language.',
   },
   {
     bg: 'var(--teal-tint)',

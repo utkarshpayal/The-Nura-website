@@ -15,7 +15,7 @@ const sections = [
   },
   {
     title: 'Consultations with clinicians',
-    body: 'When you book a chat, audio, or video consultation through Nura Professional, that clinician is bound by their own professional confidentiality obligations in addition to our platform-level protections. Consultation history is stored securely and accessible only to you.',
+    body: 'When you book a video consultation through Nura Professional, that clinician is bound by their own professional confidentiality obligations in addition to our platform-level protections. Consultation history is stored securely and accessible only to you.',
   },
   {
     title: 'What we never do',

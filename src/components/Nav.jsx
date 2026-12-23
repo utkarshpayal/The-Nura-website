@@ -8,7 +8,6 @@ const isActive = (pathname, to) => (to === '/' ? pathname === '/' : pathname ===
 const LINKS = [
   { to: '/', label: 'Home' },
   { to: '/features', label: 'Features' },
-  { to: '/diagnostics', label: 'Diagnostics' },
   { to: '/pricing', label: 'Pricing' },
   { to: '/blog', label: 'Blog' },
   { to: '/together', label: 'Together' },
