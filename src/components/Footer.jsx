@@ -28,6 +28,7 @@ export default function Footer() {
               <Link to="/privacy" style={linkStyle}>Privacy</Link>
               <Link to="/security" style={linkStyle}>Security</Link>
               <Link to="/download" style={linkStyle}>Download</Link>
+              <Link to="/together" style={linkStyle}>Nura Together</Link>
             </div>
           </div>
           <div>

@@ -18,6 +18,7 @@
   "redirects": [{ "source": "/hipaa", "destination": "/data-protection", "permanent": true }],
   "rewrites": [
     { "source": "/sitemap-blog.xml", "destination": "https://www.backend.thenura.care/api/blogs/public/sitemap.xml" },
-    { "source": "/blog/:path*", "destination": "/_shell.html" }
+    { "source": "/blog/:path*", "destination": "/_shell.html" },
+    { "source": "/together/:code", "destination": "/together.html" }
   ]
 }

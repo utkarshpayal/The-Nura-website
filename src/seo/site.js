@@ -81,6 +81,12 @@ export const PAGES = {
     description: 'How Nura stores, protects, and handles your health data.',
   },
   '/app': { title: 'Open in Nura', description: 'Opening this in the Nura app.', noindex: true },
+  '/together': {
+    title: 'Nura Together · Couples party game | Nura',
+    description:
+      'Two hearts. One team. One winner. Team up with your partner and challenge other couples in three real-time mini-games.',
+    noindex: true,
+  },
   '/account/delete': {
     title: 'Delete your account | Nura',
     description: 'Permanently delete your Nura account and all associated data.',

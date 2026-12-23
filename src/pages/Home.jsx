@@ -24,7 +24,7 @@ const screenshots = [
   { id: 'shot-home', label: 'Cycle Dashboard', src: screenHome },
   { id: 'shot-insights', label: 'AI Health Insights', src: screenInsights },
   { id: 'shot-wellbeing', label: 'Wellbeing & Forest', src: screenWellbeing },
-  { id: 'shot-chat', label: 'AI Health Assistant', src: screenBuddy },
+  { id: 'shot-chat', label: 'Nominate a Buddy', src: screenBuddy },
 ];
 
 const testimonials = [
@@ -168,7 +168,7 @@ export default function Home() {
             Nura is built on an AI and ML engine that learns your cycle: tracking, predictions, and real gynaecologist
             consultations in one private, secure app so you always know what's going on and what to do about it.
           </p>
-          <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap', marginBottom: 28 }}>
+          <div className="hero-actions" style={{ display: 'flex', gap: 12, flexWrap: 'wrap', marginBottom: 28 }}>
             <Link to="/download" className="btn btn-brand" style={{ padding: '15px 26px' }}>
               Download the app
             </Link>

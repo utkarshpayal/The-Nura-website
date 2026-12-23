@@ -505,7 +505,7 @@ textarea:focus {
   display: none;
 }
 
-/* 1000px rather than 900: with Blog added, seven links plus the logo and
+/* 1000px rather than 900: with Blog and Together added, eight links plus the logo and
    CTA no longer fit a 900px-wide desktop row. */
 @media (max-width: 1000px) {
   .nav-desktop-links {
@@ -2045,4 +2045,16 @@ button.share-round { box-shadow: inset 0 0 0 1px var(--line); }
 }
 @media (max-width: 640px) {
   .team-section { padding: 40px 16px; }
+}
+
+
+.hero-actions .btn{
+  flex: 1 1 100%;
+  justify-content: center;
+}
+
+@media (min-width: 640px) {
+  .hero-actions .btn{
+    flex: 0 0 auto;
+  }
 }
