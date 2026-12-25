@@ -1,8 +1,9 @@
 /**
  * Small shared pieces of the Nura Together UI.
  */
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
+import mark from '../../assets/images/logo-mark.svg';
 import { getClient } from '../net/client';
 import { useTogether } from '../net/store';
 import { AVATARS } from '../games/catalog';
@@ -13,7 +14,7 @@ export function TopBar({ dark = false, children }) {
     <div className="tg-top" style={dark ? { color: '#fff' } : undefined}>
       <div className="tg-brand" style={dark ? { color: '#fff' } : undefined}>
         <Link to="/together" className="tg-brand-mark" aria-label="Nura Together home">
-          💞
+          <img src={mark} alt="" width="26" height="32" />
         </Link>
         <span>
           <Link to="/together" className="tg-brand-name">
@@ -76,7 +77,10 @@ export function MuteButton() {
         if (muted) sfx.click();
       }}
     >
-      {muted ? '🔇' : '🔊'}
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+        <path d="M4 9.500v5h3.500L12 18.500v-13L7.5 9.500Z" />
+        <path d={muted ? 'm16 9.5 5 5M21 9.500l-5 5' : 'M15.5 9a4.2 4.2 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11'} />
+      </svg>
     </button>
   );
 }
@@ -91,8 +95,14 @@ export function Avatar({ emoji, online, size }) {
 }
 
 export function AvatarPicker({ value, onChange }) {
+  // On phones the avatars are one swipeable row; open it on the picked one.
+  const row = useRef(null);
+  useEffect(() => {
+    const on = row.current?.querySelector('[aria-pressed="true"]');
+    if (on) row.current.scrollLeft = on.offsetLeft - row.current.offsetLeft - (row.current.clientWidth - on.clientWidth) / 2;
+  }, []);
   return (
-    <div className="tg-avatars" role="group" aria-label="Choose your avatar">
+    <div ref={row} className="tg-avatars" role="group" aria-label="Choose your avatar">
       {AVATARS.map((a) => (
         <button
           key={a}
@@ -122,7 +132,16 @@ export function Toasts() {
   );
 }
 
-export function Sheet({ title, sub, onClose, children }) {
+/** A dialog; a bottom sheet on phones. `aside` is a picture beside it on wide screens. */
+export function Sheet({ title, sub, aside, onClose, children }) {
+  // The page behind stays still while the sheet is open.
+  useEffect(() => {
+    const before = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    return () => {
+      document.body.style.overflow = before;
+    };
+  }, []);
   useEffect(() => {
     const onKey = (e) => e.key === 'Escape' && onClose();
     window.addEventListener('keydown', onKey);
@@ -133,17 +152,20 @@ export function Sheet({ title, sub, onClose, children }) {
       className="tg-sheet-backdrop"
       onMouseDown={(e) => e.target === e.currentTarget && onClose()}
     >
-      <div className="tg-sheet" role="dialog" aria-modal="true" aria-label={title}>
+      <div className={`tg-sheet${aside ? ' has-aside' : ''}`} role="dialog" aria-modal="true" aria-label={title}>
+        {aside}
+        <div className="tg-sheet-main">
         <div className="tg-sheet-head">
           <div>
             <h2>{title}</h2>
             {sub && <p className="tg-hint" style={{ margin: 0 }}>{sub}</p>}
           </div>
           <button type="button" className="tg-icon-btn" aria-label="Close" onClick={onClose}>
-            ✕
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg>
           </button>
         </div>
         {children}
+        </div>
       </div>
     </div>
   );

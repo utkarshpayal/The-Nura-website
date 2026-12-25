@@ -14,7 +14,7 @@ const values = [
   },
   {
     title: 'Medically grounded',
-    body: 'Every article, prediction, and AI response is reviewed alongside board-certified gynaecologists and health specialists.',
+    body: 'Our health content is written and reviewed with gynaecologists, and Nura AI points you to a doctor when something needs one.',
     bg: 'var(--teal-tint)',
     icon: <path d="M9 3h6l1 4h-8l1-4ZM6 7h12v13a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V7Z" stroke="var(--teal)" strokeWidth="1.7" strokeLinejoin="round" />,
   },
@@ -26,7 +26,7 @@ const values = [
   },
   {
     title: 'Accessible everywhere',
-    body: 'Support for 11+ languages, voice interaction, and text-to-speech, so health guidance isn’t locked behind English or literacy.',
+    body: 'Articles in 11 languages, voice chat in Hindi and English, and read-aloud, so health guidance isn’t locked behind English or literacy.',
     bg: 'var(--amber-tint)',
     icon: <path d="M12 15a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3ZM6 11a6 6 0 0 0 12 0M12 19v2" stroke="var(--amber)" strokeWidth="1.7" strokeLinecap="round" />,
   },
@@ -70,7 +70,7 @@ export default function About() {
       <div style={{ background: 'var(--surface)', borderTop: '1px solid var(--line)', borderBottom: '1px solid var(--line)', padding: '48px 32px' }}>
         <div className="container" style={{ display: 'flex', justifyContent: 'center', gap: 48, flexWrap: 'wrap', textAlign: 'center' }}>
           {[
-            { k: '11+', l: 'Languages supported' },
+            { k: '11', l: 'Article languages' },
             { k: '24/7', l: 'AI health assistant' },
             { k: 'End-to-end', l: 'Encrypted health data' },
             { k: 'OB-GYN', l: 'Clinician-reviewed content' },

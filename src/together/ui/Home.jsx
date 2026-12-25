@@ -6,39 +6,54 @@ import { useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { getClient, loadProfile, saveProfile, getDaily, whenOnline } from '../net/client';
 import { startTogether } from '../net/store';
-import { GAME_LIST, FORMATS } from '../games/catalog';
-import { DuoDashArt, KitchenArt, DetectiveArt, HeroArt } from './GameArt';
+import { GAME_LIST } from '../games/catalog';
+import useReveal from '../../hooks/useReveal';
+import { DuoDashArt, KitchenArt, DetectiveArt, HeroArt, PeekArt } from './GameArt';
+import { TopBar, Toasts, Sheet, AvatarPicker } from './common';
+import Leaderboard from './Leaderboard';
+import Profile from './Profile';
 
 const GAME_ART = {
   'duo-dash': DuoDashArt,
   'kitchen-chaos': KitchenArt,
   'partner-detective': DetectiveArt,
 };
-import { TopBar, Toasts, Sheet, AvatarPicker } from './common';
-import Leaderboard from './Leaderboard';
-import Profile from './Profile';
 
-function ProfileFields({ profile, setProfile, withTeam }) {
+/** Your couple as it will look in the room, updating while you type. */
+function CouplePreview({ profile }) {
+  return (
+    <aside className="tg-preview" aria-hidden="true">
+      <div className="tg-preview-pair">
+        <span className="me" key={profile.avatar}>{profile.avatar}</span>
+        <span className="partner">?</span>
+      </div>
+      <b>{profile.teamName?.trim() || 'Your couple'}</b>
+      <small>{profile.name.trim() || 'You'} and your partner</small>
+    </aside>
+  );
+}
+
+function ProfileFields({ profile, setProfile }) {
   return (
     <>
-      <label className="tg-field">
-        <span>Your name</span>
-        <input
-          className="tg-input"
-          value={profile.name}
-          maxLength={20}
-          autoComplete="nickname"
-          placeholder="What should other players call you?"
-          onChange={(e) => setProfile({ ...profile, name: e.target.value })}
-        />
-      </label>
       <div className="tg-field">
-        <span>Your avatar</span>
+        <span>Pick your player</span>
         <AvatarPicker value={profile.avatar} onChange={(avatar) => setProfile({ ...profile, avatar })} />
       </div>
-      {withTeam && (
+      <div className="tg-pairfields">
         <label className="tg-field">
-          <span>Couple name</span>
+          <span>Your name</span>
+          <input
+            className="tg-input"
+            value={profile.name}
+            maxLength={20}
+            autoComplete="nickname"
+            placeholder="Asha"
+            onChange={(e) => setProfile({ ...profile, name: e.target.value })}
+          />
+        </label>
+        <label className="tg-field">
+          <span>Couple name <em>optional</em></span>
           <input
             className="tg-input"
             value={profile.teamName || ''}
@@ -47,11 +62,35 @@ function ProfileFields({ profile, setProfile, withTeam }) {
             onChange={(e) => setProfile({ ...profile, teamName: e.target.value })}
           />
         </label>
-      )}
-      <p className="tg-hint" style={{ marginTop: -6 }}>
-        Just a game name. Nura Together never uses your Nura account or health data.
-      </p>
+      </div>
     </>
+  );
+}
+
+/** A row where one of a few short options is on. */
+function Segments({ label, options, value, onChange }) {
+  return (
+    <div className="tg-field">
+      <span>{label}</span>
+      <div className="tg-segments" role="group" aria-label={label}>
+        {options.map(([id, text]) => (
+          <button key={String(id)} type="button" aria-pressed={value === id} onClick={() => onChange(id)}>
+            {text}
+          </button>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+/** The error and the one button, always in reach at the bottom of the sheet. */
+function SheetFoot({ error, disabled, children }) {
+  return (
+    <div className="tg-sheet-foot">
+      {error && <p className="tg-error">{error}</p>}
+      <button className="tg-btn tg-btn-primary tg-btn-lg tg-btn-block" disabled={disabled}>{children}</button>
+      <p className="tg-hint">A game name only. Your Nura account and health data are never used.</p>
+    </div>
   );
 }
 
@@ -102,90 +141,52 @@ function CreateSheet({ initial, onClose }) {
     });
   };
 
+  // One choice on screen: the whole tournament, or a single game.
+  const play = format === 'tournament' ? 'tournament' : gameId;
+  const choose = (id) => {
+    setFormat(id === 'tournament' ? 'tournament' : 'single');
+    if (id !== 'tournament') setGameId(id);
+  };
+  const choices = [
+    { id: 'tournament', title: 'Tournament', sub: 'All three games, 2+ couples' },
+    ...GAME_LIST.map((g) => ({ id: g.id, title: g.title, sub: g.duration })),
+  ];
+
   return (
     <Sheet
       title={initial.daily ? 'Daily challenge' : 'Create a room'}
       sub={
         initial.daily
-          ? `Today: ${initial.daily.title}. Same course for every couple today. Play as a couple and beat the board.`
-          : 'You’ll get a code and a link to send your partner and the other couples.'
+          ? `Today it’s ${initial.daily.title}. Every couple plays the same course.`
+          : 'You’ll get a link to send your partner.'
       }
+      aside={<CouplePreview profile={profile} />}
       onClose={onClose}
     >
       <form onSubmit={submit}>
-        <ProfileFields profile={profile} setProfile={setProfile} withTeam />
+        <ProfileFields profile={profile} setProfile={setProfile} />
         {!initial.daily && (
           <>
             <div className="tg-field">
-              <span>Game mode</span>
-              <div className="tg-chip-row">
-                {FORMATS.map((f) => (
-                  <button
-                    key={f.id}
-                    type="button"
-                    className="tg-chip"
-                    aria-pressed={format === f.id}
-                    onClick={() => setFormat(f.id)}
-                  >
-                    {f.label}
+              <span>What to play</span>
+              <div className="tg-choices" role="group" aria-label="What to play">
+                {choices.map((c) => (
+                  <button key={c.id} type="button" className={`tg-choice is-${c.id}`} aria-pressed={play === c.id} onClick={() => choose(c.id)}>
+                    <b>{c.title}</b>
+                    <small>{c.sub}</small>
                   </button>
                 ))}
               </div>
-              <span className="tg-hint">{FORMATS.find((f) => f.id === format).sub}</span>
             </div>
-            {format === 'single' && (
-              <div className="tg-field">
-                <span>Game</span>
-                <div className="tg-chip-row">
-                  {GAME_LIST.map((g) => (
-                    <button
-                      key={g.id}
-                      type="button"
-                      className="tg-chip"
-                      aria-pressed={gameId === g.id}
-                      onClick={() => setGameId(g.id)}
-                    >
-                      {g.title}
-                    </button>
-                  ))}
-                </div>
-              </div>
-            )}
-            <div className="tg-two">
-              <div className="tg-field">
-                <span>Max couples</span>
-                <div className="tg-chip-row">
-                  {[2, 3, 4].map((n) => (
-                    <button
-                      key={n}
-                      type="button"
-                      className="tg-chip"
-                      aria-pressed={maxCouples === n}
-                      onClick={() => setMaxCouples(n)}
-                    >
-                      {n} couples
-                    </button>
-                  ))}
-                </div>
-              </div>
-              <div className="tg-field">
-                <span>Who can join</span>
-                <div className="tg-chip-row">
-                  <button type="button" className="tg-chip" aria-pressed={!isPublic} onClick={() => setIsPublic(false)}>
-                    🔒 Invite only
-                  </button>
-                  <button type="button" className="tg-chip" aria-pressed={isPublic} onClick={() => setIsPublic(true)}>
-                    🌍 Open
-                  </button>
-                </div>
-              </div>
+            <div className="tg-pairfields">
+              <Segments label="Couples, at most" options={[[2, '2'], [3, '3'], [4, '4']]} value={maxCouples} onChange={setMaxCouples} />
+              <Segments label="Who can join" options={[[false, 'Invited'], [true, 'Anyone']]} value={isPublic} onChange={setIsPublic} />
             </div>
           </>
         )}
-        {error && <p className="tg-error">{error}</p>}
-        <button className="tg-btn tg-btn-primary tg-btn-lg tg-btn-block" disabled={busy || !profile.name.trim()}>
+        <SheetFoot error={error} disabled={busy || !profile.name.trim()}>
           {busy ? 'Creating…' : initial.daily ? 'Start today’s challenge' : 'Create room'}
-        </button>
+        </SheetFoot>
       </form>
     </Sheet>
   );
@@ -234,30 +235,39 @@ function QuickMatchSheet({ onClose }) {
   return (
     <Sheet
       title="Find random couples"
-      sub="We’ll put your couple in an open room with other real couples, or open a new one they can find. Then invite your partner."
+      sub="We’ll find an open room, then you invite your partner."
+      aside={<CouplePreview profile={profile} />}
       onClose={onClose}
     >
       <form onSubmit={submit}>
-        <ProfileFields profile={profile} setProfile={setProfile} withTeam />
-        {error && <p className="tg-error">{error}</p>}
-        <button className="tg-btn tg-btn-primary tg-btn-lg tg-btn-block" disabled={busy || !profile.name.trim()}>
+        <ProfileFields profile={profile} setProfile={setProfile} />
+        <SheetFoot error={error} disabled={busy || !profile.name.trim()}>
           {busy ? 'Searching…' : 'Find a room'}
-        </button>
+        </SheetFoot>
       </form>
     </Sheet>
   );
 }
 
-const ACTIONS = [
-  { id: 'create', icon: '🏠', bg: '#fde3ec', title: 'Create private room', sub: 'Invite your partner and friends' },
-  { id: 'join', icon: '🔑', bg: '#ece6ff', title: 'Join with code', sub: 'Got a NURA code? Hop in' },
-  { id: 'quick', icon: '🎲', bg: '#dff6ec', title: 'Find random couples', sub: 'Play with couples online now' },
-  { id: 'daily', icon: '📅', bg: '#fff0c4', title: 'Daily challenge', sub: 'Same game for everyone today' },
+const WAYS = [
+  { id: 'create', title: 'Private room', sub: 'You two, plus couples you know.' },
+  { id: 'quick', title: 'Random couples', sub: 'Play whoever is online right now.' },
+  { id: 'daily', title: 'Daily challenge', sub: 'The same game for every couple today.' },
+  { id: 'join', title: 'I have a code', sub: 'Someone sent you a NURA code.' },
+];
+
+const STEPS = [
+  ['Make a room', 'Pick a couple name and get a code.'],
+  ['Send the link', 'To your partner, and up to 3 more couples.'],
+  ['Play three rounds', 'About five minutes, start to finish.'],
+  ['Crown a winner', 'Earn couple XP, then ask for a rematch.'],
 ];
 
 export default function TogetherHome() {
   const [sheet, setSheet] = useState(null);
   const [daily, setDaily] = useState(null);
+  const [waysRef, waysIn] = useReveal();
+  const [stepsRef, stepsIn] = useReveal(0.3);
 
   useEffect(() => {
     startTogether();
@@ -265,149 +275,112 @@ export default function TogetherHome() {
   }, []);
 
   const open = (id, extra = {}) => setSheet({ id, ...extra });
+  const openWay = (id) =>
+    id === 'daily' ? open('create', { format: 'daily', daily: daily || { title: 'Today’s game' } }) : open(id);
+
+  // The players' eyes follow the pointer (or the last tap).
+  const look = (e) => {
+    const box = e.currentTarget.getBoundingClientRect();
+    e.currentTarget.style.setProperty('--ex', (((e.clientX - box.left) / box.width) * 14 - 7 - 3).toFixed(1));
+    e.currentTarget.style.setProperty('--ey', (((e.clientY - box.top) / box.height) * 16 - 9).toFixed(1));
+  };
 
   return (
-    <div className="tg">
+    <div className="tg tgh">
       <Toasts />
-      <div className="tg-wrap">
-        <TopBar>
-          <button type="button" className="tg-btn tg-btn-sm tg-btn-light" onClick={() => open('profile')} aria-label="Our profile">
-            💞 <span className="tg-top-label">Our profile</span>
-          </button>
-        </TopBar>
 
-        <section className="tg-hero">
-          <div>
-            <span className="tg-eyebrow">🎮 Couples party game</span>
-            <h1>
-              Nura <span>Together</span>
-            </h1>
-            <p className="tg-tagline">Two hearts. One team. One winner.</p>
-            <p className="tg-sub">
-              Team up with your person. Challenge other couples. Make memories. Up to 4 couples, 3 mini-games and about 5 minutes of glorious chaos.
-            </p>
-            <div className="tg-hero-actions">
-              <button type="button" className="tg-btn tg-btn-primary tg-btn-lg" onClick={() => open('create', { format: 'tournament' })}>
-                ▶ Play now
-              </button>
-              <button type="button" className="tg-btn tg-btn-ghost tg-btn-lg" onClick={() => open('join')}>
-                Join with code
-              </button>
-            </div>
-          </div>
-          <div className="tg-hero-art">
-            <HeroArt />
-          </div>
-        </section>
-
-        <div className="tg-actions">
-          {ACTIONS.map((a) => (
-            <button
-              key={a.id}
-              type="button"
-              className="tg-action"
-              onClick={() =>
-                a.id === 'daily' ? open('create', { format: 'daily', daily: daily || { title: 'Today’s game' } }) : open(a.id)
-              }
-            >
-              <span className="tg-action-icon" style={{ background: a.bg }} aria-hidden="true">
-                {a.icon}
-              </span>
-              <span>
-                <b>{a.title}</b>
-                <small>{a.id === 'daily' && daily ? `Today: ${daily.title}` : a.sub}</small>
-              </span>
+      <header className="tgh-hero" onPointerMove={look} onPointerDown={look}>
+        <div className="tg-wrap">
+          <TopBar dark>
+            <button type="button" className="tg-icon-btn" onClick={() => open('profile')} aria-label="Our couple profile">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinejoin="round" aria-hidden="true">
+                <path d="M12 20C6 15.6 3 12.4 3 8.9 3 6.2 5.1 4.3 7.5 4.300c1.9 0 3.5 1 4.5 2.7 1-1.7 2.6-2.7 4.5-2.7 2.4 0 4.5 1.9 4.5 4.6 0 3.5-3 6.7-9 11.100Z" />
+              </svg>
             </button>
-          ))}
-        </div>
-
-        <section className="tg-section" aria-labelledby="tg-games-title">
-          <div className="tg-section-head">
-            <div>
-              <h2 id="tg-games-title">The games</h2>
-              <p>Every round needs both of you. No one sits and watches.</p>
+          </TopBar>
+          <div className="tgh-hero__grid">
+            <div className="tgh-hero__copy">
+              <h1>Play as two. Win as one.</h1>
+              <p>Three quick games made for couples. Bring your person, take on up to three other pairs, and settle it in five minutes.</p>
+              <div className="tgh-cta">
+                <button type="button" className="tg-btn tg-btn-white tg-btn-lg" onClick={() => open('create', { format: 'tournament' })}>
+                  Play now
+                </button>
+                <button type="button" className="tg-btn tg-btn-ghost tg-btn-lg" onClick={() => open('join')}>
+                  Join with a code
+                </button>
+              </div>
             </div>
+            <div className="tgh-hero__art"><HeroArt /></div>
           </div>
-          <div className="tg-games">
-            {GAME_LIST.map((g) => {
-              const Art = GAME_ART[g.id];
-              return (
-                <article key={g.id} className="tg-game-card">
-                  <div className="tg-game-art" style={{ background: g.color }}>
-                    <Art />
-                    <span className="tg-game-badge">{g.genre}</span>
-                  </div>
-                  <div className="tg-game-body">
-                    <h3>{g.title}</h3>
-                    <p>{g.blurb}</p>
-                    <div className="tg-meta">
-                      <span>👫 {g.players}</span>
-                      <span>⏱ {g.duration}</span>
-                      <span>⚡ {g.difficulty}</span>
-                    </div>
-                    <button
-                      type="button"
-                      className="tg-btn tg-btn-dark tg-btn-block"
-                      onClick={() => open('create', { format: 'single', gameId: g.id })}
-                    >
-                      Play {g.title}
-                    </button>
-                  </div>
-                </article>
-              );
-            })}
+        </div>
+      </header>
+
+      <section className="tgh-stack" aria-label="The games">
+        {GAME_LIST.map((g) => {
+          const Art = GAME_ART[g.id];
+          return (
+            <article key={g.id} className={`tgh-game tgh-game--${g.id}`}>
+              <div className="tg-wrap tgh-game__grid">
+                <div>
+                  <h2>{g.title}</h2>
+                  <p>{g.blurb}</p>
+                  <ul>
+                    <li>{g.genre}</li>
+                    <li>{g.duration}</li>
+                    <li>{g.difficulty}</li>
+                  </ul>
+                  <button type="button" className="tg-btn tg-btn-lg tgh-game__play" onClick={() => open('create', { format: 'single', gameId: g.id })}>
+                    Play {g.title}
+                  </button>
+                </div>
+                <div className="tgh-game__art"><Art /></div>
+              </div>
+            </article>
+          );
+        })}
+      </section>
+
+      <div className="tgh-after">
+        <section ref={waysRef} className={`tg-wrap tgh-ways reveal ${waysIn ? 'in' : ''}`}>
+          <h2>Choose how you play</h2>
+          <div className="stagger">
+            {WAYS.map((w) => (
+              <button key={w.id} type="button" onClick={() => openWay(w.id)}>
+                <b>{w.title}</b>
+                <span>{w.id === 'daily' && daily ? `Today it’s ${daily.title}. Same course for every couple.` : w.sub}</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <path d="M5 12h14M13 6l6 6-6 6" />
+                </svg>
+              </button>
+            ))}
           </div>
         </section>
 
-        <section className="tg-section tg-two">
+        <section className="tg-wrap tgh-board">
+          <div ref={stepsRef} className={`tgh-steps ${stepsIn ? 'in' : ''}`}>
+            <h2>From link to winner</h2>
+            <ol>
+              {STEPS.map(([title, sub], i) => (
+                <li key={title} style={{ '--i': i }}><b>{title}</b><span>{sub}</span></li>
+              ))}
+            </ol>
+          </div>
           <div className="tg-card tg-card-fill" id="leaderboard">
             <Leaderboard />
           </div>
-          <div className="tg-card tg-card-dark tg-card-fill">
-            <h2 style={{ font: '900 26px/1.1 var(--font-display)', margin: '0 0 14px' }}>How it works</h2>
-            {[
-              ['1', 'Create a room', 'Pick a couple name. You get a code like NURA-82K9.'],
-              ['2', 'Invite', 'Send the link to your partner and up to 3 other couples. WhatsApp works great.'],
-              ['3', 'Play 3 rounds', 'Duo Dash, Kitchen Chaos, Partner Detective. Scores are checked by the server.'],
-              ['4', 'Crown a winner', 'Earn couple XP, build a win streak, then hit rematch.'],
-            ].map(([n, t, s]) => (
-              <div key={n} style={{ display: 'flex', gap: 14, marginBottom: 14 }}>
-                <span
-                  style={{
-                    width: 36,
-                    height: 36,
-                    borderRadius: 12,
-                    background: 'var(--tg-sun)',
-                    color: 'var(--tg-plum)',
-                    display: 'grid',
-                    placeItems: 'center',
-                    font: '900 17px/1 var(--font-display)',
-                    flex: 'none',
-                  }}
-                >
-                  {n}
-                </span>
-                <div>
-                  <b style={{ font: '800 16px/1.3 var(--font-display)' }}>{t}</b>
-                  <div style={{ color: 'rgba(255,255,255,.75)', fontSize: 14.5 }}>{s}</div>
-                </div>
-              </div>
-            ))}
-            <button type="button" className="tg-btn tg-btn-sun tg-btn-block tg-card-foot" onClick={() => open('create', { format: 'tournament' })}>
-              Start a tournament
-            </button>
-          </div>
         </section>
-
-        <div style={{ textAlign: 'center', padding: '8px 0 36px' }}>
-          <p className="tg-hint" style={{ margin: '0 0 10px' }}>
-            Nura Together is just for fun. It uses a game name you choose and never touches your Nura account, cycle or health data.
-          </p>
-          <Link to="/" className="tg-back">
-            ← Back to The Nura
-          </Link>
-        </div>
       </div>
+
+      <section className="tgh-finale">
+        <h2>Go get your person.</h2>
+        <button type="button" className="tg-btn tg-btn-white tg-btn-lg" onClick={() => open('create', { format: 'tournament' })}>
+          Start a tournament
+        </button>
+        <p>Just for fun. It uses a game name you choose and never touches your Nura account, cycle or health data.</p>
+        <Link to="/">Back to The Nura Care</Link>
+        <PeekArt />
+      </section>
 
       {sheet?.id === 'create' && <CreateSheet initial={sheet} onClose={() => setSheet(null)} />}
       {sheet?.id === 'join' && <JoinSheet onClose={() => setSheet(null)} />}
