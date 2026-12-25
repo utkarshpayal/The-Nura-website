@@ -25,6 +25,7 @@ const Faq = lazy(() => import('./pages/Faq'));
 const Blog = lazy(() => import('./pages/Blog'));
 const BlogPost = lazy(() => import('./pages/BlogPost'));
 const DeleteAccount = lazy(() => import('./pages/DeleteAccount'));
+const VerifyPrescription = lazy(() => import('./pages/VerifyPrescription'));
 const NotFound = lazy(() => import('./pages/NotFound'));
 const Together = lazy(() => import('./pages/Together'));
 
@@ -62,6 +63,8 @@ export function AppRoutes() {
           <Route path="/hipaa" element={<Hipaa />} />
           {/* Intentionally not linked from Nav/Footer — reachable only by direct URL. */}
           <Route path="/account/delete" element={<DeleteAccount />} />
+          {/* Opened by the QR code on a prescription; not linked from Nav/Footer. */}
+          <Route path="/verify" element={<VerifyPrescription />} />
           {/* Nura Together, the couples party game (linked from Nav and Footer; noindex, no prerendered text). */}
           <Route path="/together" element={<Together />} />
           <Route path="/together/:code" element={<Together />} />
