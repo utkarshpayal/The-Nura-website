@@ -80,6 +80,7 @@ export const PAGES = {
     title: 'Data Protection | Nura',
     description: 'How Nura stores, protects, and handles your health data.',
   },
+  '/verify': { title: 'Check a prescription | Nura', description: 'Check that a Nura prescription is genuine and current.', noindex: true },
   '/app': { title: 'Open in Nura', description: 'Opening this in the Nura app.', noindex: true },
   '/together': {
     title: 'Nura Together · Couples party game | Nura',

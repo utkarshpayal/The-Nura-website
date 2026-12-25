@@ -26,6 +26,13 @@ async function request(path, options = {}) {
   return body;
 }
 
+/** The QR code on a prescription (/verify). Rejects with status 404 when Nura didn't issue it. */
+export const verifyPrescription = (token) =>
+  request('/prescriptions/verify', {
+    method: 'POST',
+    body: JSON.stringify({ token }),
+  }).then((res) => res.data);
+
 export const subscribeNewsletter = (email) =>
   request('/newsletter/subscribe', {
     method: 'POST',

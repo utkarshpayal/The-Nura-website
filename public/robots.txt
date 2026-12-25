@@ -1,6 +1,7 @@
 User-agent: *
 Disallow: /account/delete
 Disallow: /app
+Disallow: /verify
 Disallow: /blog/saved
 Disallow: /_shell
 
