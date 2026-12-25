@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import Logo from '../components/Logo';
 import usePageSeo from '../hooks/usePageSeo';
-import { ANDROID_PLAY_STORE_URL } from '../constants';
+import { ANDROID_PLAY_STORE_URL, WEB_APP_URL } from '../constants';
 
 /*
  * /app?deeplink=<in-app path> — the landing page for every link the Nura app
@@ -19,7 +19,8 @@ import { ANDROID_PLAY_STORE_URL } from '../constants';
  * installed, otherwise go to S.browser_fallback_url (the Play Store listing,
  * with the deeplink as the install referrer). The same URL is also a visible
  * button, since some in-app browsers only honour intent:// on a real tap.
- * iOS (no App Store release yet) and desktop just get buttons.
+ * iOS (no App Store release) and desktop get buttons that open the same screen
+ * in the web app, whose paths match the app's.
  */
 
 const APP_SCHEME = 'thenura';
@@ -53,11 +54,10 @@ export default function AppRedirect() {
   const playStoreUrl = deeplink
     ? `${ANDROID_PLAY_STORE_URL}&referrer=${encodeURIComponent(`deeplink=${encodeURIComponent(deeplink)}`)}`
     : ANDROID_PLAY_STORE_URL;
-  const schemeUrl = `${APP_SCHEME}://${deeplink}`;
+  const webAppUrl = `${WEB_APP_URL}/${deeplink}`;
   const intentUrl =
     `intent://${deeplink}#Intent;scheme=${APP_SCHEME};package=${ANDROID_PACKAGE};` +
     `S.browser_fallback_url=${encodeURIComponent(playStoreUrl)};end`;
-  const openUrl = platform === 'android' ? intentUrl : schemeUrl;
 
   useEffect(() => {
     if (platform !== 'android') return undefined;
@@ -75,8 +75,8 @@ export default function AppRedirect() {
         ? "If Nura didn't open, tap below — or get it free on Google Play."
         : 'Opening Nura…'
       : platform === 'ios'
-        ? 'Nura for iPhone is coming soon. If you already have it, tap below to open.'
-        : 'Open this link on your Android phone to view it in the Nura app.';
+        ? 'Nura runs in Safari on iPhone. Open it below, or add it to your Home Screen first.'
+        : 'Open this in your browser, or open the link on your phone to see it in the app.';
 
   return (
     <div style={{ position: 'relative', overflow: 'hidden', minHeight: '100vh', background: 'var(--bg, #fff)' }}>
@@ -103,14 +103,12 @@ export default function AppRedirect() {
           {message}
         </p>
         <div style={{ display: 'flex', flexDirection: 'column', gap: 12, width: '100%', maxWidth: 320, marginTop: 8 }}>
-          {platform !== 'desktop' && (
-            <a href={openUrl} className="btn btn-brand" style={{ padding: '14px 26px' }}>
-              Open in the Nura app
-            </a>
-          )}
+          <a href={platform === 'android' ? intentUrl : webAppUrl} className="btn btn-brand" style={{ padding: '14px 26px' }}>
+            {platform === 'android' ? 'Open in the Nura app' : 'Open Nura'}
+          </a>
           {platform === 'ios' ? (
-            <Link to="/download" className="btn btn-secondary" style={{ padding: '14px 26px' }}>
-              Get the app
+            <Link to="/download#iphone" className="btn btn-secondary" style={{ padding: '14px 26px' }}>
+              Install on iPhone
             </Link>
           ) : (
             <a href={playStoreUrl} className="btn btn-secondary" style={{ padding: '14px 26px' }}>

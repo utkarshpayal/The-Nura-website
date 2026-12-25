@@ -10,8 +10,7 @@ export default function Footer() {
       <div className="container" style={{ padding: '64px 32px 32px', display: 'flex', justifyContent: 'space-between', gap: 40, flexWrap: 'wrap' }}>
         <div style={{ flex: '1 1 260px' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 16 }}>
-            <Logo size={28} />
-            <span style={{ font: "600 20px/1 var(--font-display)", letterSpacing: '-0.02em', color: 'var(--ink)' }}>Nura</span>
+            <Logo size={36} full />
           </div>
           <p style={{ font: 'var(--t-body-sm)', color: 'var(--ink-3)', maxWidth: 300, margin: 0 }}>
             An AI-powered women's health platform for cycle tracking, medical guidance, and everyday wellbeing.

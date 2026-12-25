@@ -60,7 +60,9 @@ the built-in prices in `src/lib/pricing.js`). Every other page is static.
 ```
 index.html               Meta tags, favicon, Open Graph
 public/
-├── logo.png             Favicon + og:image (keep this path, since social previews link to it)
+├── favicon.svg, apple-touch-icon.png   Tab and home-screen icons
+├── logo.png             PNG favicon fallback + the logo in search results' structured data (keep this path)
+├── og-image.jpg         Link-preview image (1200×630); has the logo in it
 ├── robots.txt, sitemap.xml
 └── .well-known/         apple-app-site-association + assetlinks.json: let
                          thenura.care links open the app (iOS Universal Links /
@@ -76,7 +78,7 @@ src/
 ├── lib/api.js           Backend calls (contact, newsletter, account deletion, blog with a 5-min in-memory cache)
 ├── lib/blog.js          Blog topic labels, dates, reading time, headings/TOC, image sizing
 ├── lib/pricing.js       Fallback pricing for /pricing
-└── assets/images/       logo.png (in-page logo), screens/ (app screenshots)
+└── assets/images/       logo-mark.svg, logo-horizontal.svg (in-page logo), nura-loader.svg (page loader), screens/ (app screenshots)
 scripts/prerender.mjs    Writes prerendered HTML after the client + SSR builds
 vercel.json              Clean URLs, /hipaa → /data-protection redirect, unknown /blog/* → _shell.html;
                          /sitemap-blog.xml proxies the API's live blog sitemap

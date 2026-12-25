@@ -1,116 +1,76 @@
+import { useEffect } from 'react';
+import { useLocation } from 'react-router-dom';
+import { QRCodeSVG } from 'qrcode.react';
 import Nav from '../components/Nav';
 import Footer from '../components/Footer';
 import Newsletter from '../components/Newsletter';
-import useReveal from '../hooks/useReveal';
-import { ANDROID_PLAY_STORE_URL } from '../constants';
-import { GooglePlayButton, AppStoreButton } from 'react-mobile-app-button';
-import { QRCodeSVG } from 'qrcode.react';
-import PhoneFrame from '../components/PhoneFrame';
-import screenHome from '../assets/images/screens/screen-home.webp';
-import screenInsights from '../assets/images/screens/screen-insights.webp';
-import screenWellbeing from '../assets/images/screens/screen-wellbeing.webp';
-import screenApplock from '../assets/images/screens/screen-applock.webp';
+import { StoreBadge } from '../components/GetApp';
+import PageHero from '../components/PageHero';
+import { ANDROID_PLAY_STORE_URL, WEB_APP_URL } from '../constants';
 import usePageSeo from '../hooks/usePageSeo';
 
-const screenshots = [
-  { id: 'dl-home', src: screenHome, alt: 'Cycle dashboard' },
-  { id: 'dl-insights', src: screenInsights, alt: 'AI health insights' },
-  { id: 'dl-wellbeing', src: screenWellbeing, alt: 'Wellbeing and Forest' },
-  { id: 'dl-applock', src: screenApplock, alt: 'Biometric app lock' },
+const IPHONE_STEPS = [
+  <>Open <a href={WEB_APP_URL}>app.thenura.care</a> in Safari.</>,
+  <>Tap <b>Share</b> <ShareIcon />. If you don&apos;t see it, tap <b>•••</b> first.</>,
+  <>Scroll down and tap <b>Add to Home Screen</b>, then <b>Add</b>.</>,
+  <>Open Nura from its new icon and sign in.</>,
 ];
+
+function ShareIcon() {
+  return (
+    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true" style={{ verticalAlign: '-3px' }}>
+      <path d="M12 15V3M8 6.5 12 3l4 3.5M8 10H6a1 1 0 0 0-1 1v9a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-9a1 1 0 0 0-1-1h-2" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
+}
+
+function Qr({ value, title, label }) {
+  return (
+    <div className="install__qr">
+      <QRCodeSVG value={value} size={104} level="M" marginSize={2} fgColor="#1E1823" bgColor="#FFFFFF" title={title} />
+      <span>{label}</span>
+    </div>
+  );
+}
 
 export default function Download() {
   usePageSeo('/download');
 
-  const [refScreens, inScreens] = useReveal();
-  const [refReqs, inReqs] = useReveal();
+  // Links here from other pages carry #iphone; the router doesn't scroll to it.
+  const { hash } = useLocation();
+  useEffect(() => {
+    if (hash) document.getElementById(hash.slice(1))?.scrollIntoView({ block: 'start' });
+  }, [hash]);
 
   return (
     <div className="page">
       <Nav />
+      <PageHero title="Get Nura on your phone" subtitle="Free, with no ads. Your account and logs are the same on every device." />
 
-      {/* HERO */}
-      <div id="get" className="container" style={{ maxWidth: 760, padding: '76px 32px 40px', textAlign: 'center' }}>
-        <div className="eyebrow" style={{ marginBottom: 20 }}>
-          Free · No ads · Private
-        </div>
-        <h1 style={{ font: 'var(--t-h1)', color: 'var(--ink)', margin: '0 0 16px', letterSpacing: '-0.02em' }}>
-          Get Nura on your phone
-        </h1>
-        <p style={{ font: 'var(--t-body)', color: 'var(--ink-3)', margin: '0 0 32px' }}>
-          Android is available now on Google Play. iOS is coming soon.
-        </p>
-        <div style={{ display: 'flex', justifyContent: 'center', flexWrap: 'wrap', gap: 14, marginBottom: 12 }}>
-          <GooglePlayButton
-            url={ANDROID_PLAY_STORE_URL}
-            theme="dark"
-            title="Download for"
-            width={210}
-            height={58}
-            className="store-badge store-badge--dark"
-          />
-          <AppStoreButton
-            url="#"
-            theme="light"
-            title="Coming soon on"
-            width={210}
-            height={58}
-            className="store-badge store-badge--disabled"
-          />
-        </div>
-        <p style={{ font: 'var(--t-caption)', color: 'var(--ink-4)', margin: '0 0 28px' }}>
-          Available on the Google Play Store for Android 10 and above.
-        </p>
-        <div style={{ display: 'flex', justifyContent: 'center' }}>
-          <div className="card" style={{ padding: 16, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 8 }}>
-            <QRCodeSVG
-              value={ANDROID_PLAY_STORE_URL}
-              size={112}
-              level="M"
-              marginSize={2}
-              fgColor="#1E1823"
-              bgColor="#FFFFFF"
-              title="QR code: Nura on Google Play"
-            />
-            <span style={{ font: 'var(--t-micro)', color: 'var(--ink-3)' }}>Scan to get it on Google Play</span>
-          </div>
-        </div>
+      <div className="container install">
+        <section id="android" className="install__card">
+          <h2>Android</h2>
+          <p>Install it from Google Play. Needs Android 10 or later.</p>
+          <StoreBadge store="android" />
+          <Qr value={ANDROID_PLAY_STORE_URL} title="QR code: Nura on Google Play" label="On a computer? Scan this with your Android phone." />
+        </section>
+
+        <section id="iphone" className="install__card install__card--iphone">
+          <h2>iPhone and iPad</h2>
+          <p>Nura installs from Safari in under a minute, without the App Store. Works best on iOS 16.4 or later.</p>
+          <ol>
+            {IPHONE_STEPS.map((step, i) => <li key={i}><span>{step}</span></li>)}
+          </ol>
+          <a href={WEB_APP_URL} className="btn btn-brand">Open app.thenura.care</a>
+          <Qr value={WEB_APP_URL} title="QR code: app.thenura.care" label="On a computer? Scan this with your iPhone camera." />
+        </section>
       </div>
 
-      {/* SCREENS */}
-      <div ref={refScreens} className={`reveal ${inScreens ? 'in' : ''}`} style={{ background: 'var(--surface)', borderTop: '1px solid var(--line)', borderBottom: '1px solid var(--line)', padding: '76px 32px' }}>
-        <div className="container">
-          <h2 style={{ font: 'var(--t-h3)', color: 'var(--ink)', textAlign: 'center', margin: '0 0 40px', letterSpacing: '-0.01em' }}>See what you'll get</h2>
-          <div style={{ display: 'flex', gap: 22, justifyContent: 'center', flexWrap: 'wrap' }}>
-            {screenshots.map((s) => (
-              <div key={s.id} style={{ width: 180 }}>
-                <PhoneFrame src={s.src} alt={s.alt} width={180} />
-              </div>
-            ))}
-          </div>
-        </div>
-      </div>
-
-      {/* SYSTEM REQS */}
-      <div ref={refReqs} className={`reveal ${inReqs ? 'in' : ''} container`} style={{ maxWidth: 860, padding: '64px 32px', textAlign: 'center' }}>
-        <div style={{ display: 'flex', justifyContent: 'center', gap: 40, flexWrap: 'wrap' }}>
-          <div>
-            <div style={{ font: 'var(--t-h4)', color: 'var(--ink)' }}>Android 10+</div>
-            <div style={{ font: 'var(--t-label-sm)', color: 'var(--ink-4)', marginTop: 4 }}>Phone &amp; tablet · available now</div>
-          </div>
-          <div>
-            <div style={{ font: 'var(--t-h4)', color: 'var(--ink)' }}>iOS 16+</div>
-            <div style={{ font: 'var(--t-label-sm)', color: 'var(--ink-4)', marginTop: 4 }}>iPhone &amp; iPad · coming soon</div>
-          </div>
-          <div>
-            <div style={{ font: 'var(--t-h4)', color: 'var(--ink)' }}>Free</div>
-            <div style={{ font: 'var(--t-label-sm)', color: 'var(--ink-4)', marginTop: 4 }}>Core app, always free</div>
-          </div>
-        </div>
-      </div>
+      <p className="container install__web">
+        No phone nearby? <a href={WEB_APP_URL}>Use Nura in your browser</a>
+      </p>
 
       <Newsletter title="Not ready yet? Get cycle tips instead" subtitle="One thoughtful email a month. No spam, unsubscribe anytime." padding="64px 32px 96px" />
-
       <Footer />
     </div>
   );

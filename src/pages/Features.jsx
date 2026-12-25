@@ -2,18 +2,14 @@ import { Link } from 'react-router-dom';
 import Nav from '../components/Nav';
 import Footer from '../components/Footer';
 import useReveal from '../hooks/useReveal';
-import PhoneFrame from '../components/PhoneFrame';
-import { GooglePlayButton, AppStoreButton } from 'react-mobile-app-button';
-import { ANDROID_PLAY_STORE_URL } from '../constants';
-import screenHome from '../assets/images/screens/screen-home.webp';
-import screenInsights from '../assets/images/screens/screen-insights.webp';
-import screenWellbeing from '../assets/images/screens/screen-wellbeing.webp';
-import screenBuddy from '../assets/images/screens/screen-buddy.webp';
+import AppPhone from '../components/AppPhone';
+import OnlyInNura from '../components/OnlyInNura';
+import GetApp from '../components/GetApp';
 import usePageSeo from '../hooks/usePageSeo';
 
 const tagStyle = { background: 'var(--surface)', border: '1px solid var(--line)', borderRadius: 999, padding: '7px 14px', font: 'var(--t-label-sm)', color: 'var(--ink-2)' };
 
-function FeatureRow({ eyebrow, title, body, tags, img, alt, reversed }) {
+function FeatureRow({ eyebrow, title, body, tags, screen, alt, reversed }) {
   const [ref, visible] = useReveal();
   const textBlock = (
     <div style={{ flex: '1 1 380px', minWidth: 0 }}>
@@ -29,7 +25,7 @@ function FeatureRow({ eyebrow, title, body, tags, img, alt, reversed }) {
   );
   const imgBlock = (
     <div style={{ flex: '1 1 260px', minWidth: 220, display: 'flex', justifyContent: 'center' }}>
-      <PhoneFrame src={img} alt={alt} width={220} />
+      <AppPhone screens={[screen]} active={visible ? 0 : -1} label={alt} className="ap--feature" />
     </div>
   );
 
@@ -50,41 +46,6 @@ function FeatureRow({ eyebrow, title, body, tags, img, alt, reversed }) {
     </div>
   );
 }
-
-const uniqueHighlights = [
-  {
-    badge: 'Only in Nura',
-    title: 'Government schemes & benefits',
-    body: 'Browse real Indian government health schemes (national + state) for reproductive and menstrual health, get an honest eligibility check, and find your nearest government hospital, free. With Premium, submit and track applications without leaving the app. Almost no period app offers this.',
-    icon: (
-      <>
-        <path d="M4 21h16M5 21V10.5L12 6l7 4.5V21M9 21v-6h6v6" stroke="#fff" strokeWidth="1.7" strokeLinejoin="round" />
-        <path d="M12 6V3" stroke="#fff" strokeWidth="1.7" strokeLinecap="round" />
-      </>
-    ),
-  },
-  {
-    badge: 'Doctor-ready, automatically',
-    title: 'AI-written health report',
-    premium: true,
-    body: "Months of logs and documents, turned into a written summary a real doctor can actually use, not raw data they have to decode themselves in a five-minute appointment.",
-    icon: (
-      <>
-        <path d="M9 3h6l1 4h-8l1-4ZM6 7h12v13a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V7Z" stroke="#fff" strokeWidth="1.7" strokeLinejoin="round" />
-        <path d="M9.5 13.2l1.8 1.8L15 11" stroke="#fff" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" />
-      </>
-    ),
-  },
-  {
-    badge: 'Beyond "share my data"',
-    title: 'Smart partner care suggestions',
-    premium: true,
-    body: 'Partner Sync doesn’t just show a partner a phase label, it translates it into real guidance, like "she’s feeling anxious today, a calm evening would help", so caring about you doesn’t require guesswork.',
-    icon: (
-      <path d="M20.8 8.6c0 4.8-8.8 10.4-8.8 10.4S3.2 13.4 3.2 8.6a4.8 4.8 0 0 1 8.8-2.6 4.8 4.8 0 0 1 8.8 2.6Z" stroke="#fff" strokeWidth="1.7" strokeLinejoin="round" />
-    ),
-  },
-];
 
 const comparisonRows = [
   { them: 'Logs your period, guesses the next one', us: 'Same, plus predictions personalized to your own logged symptom history' },
@@ -202,58 +163,16 @@ export default function Features() {
 
   return (
     <div className="page">
-      <Nav />
-
-      <div className="container" style={{ padding: '76px 32px 8px', textAlign: 'center' }}>
-        <div className="eyebrow" style={{ marginBottom: 20 }}>
-          Features
-        </div>
-        <h1 style={{ font: 'var(--t-h1)', color: 'var(--ink)', margin: '0 auto 16px', maxWidth: 720, letterSpacing: '-0.02em' }}>
-          Everything you need to understand and manage your health
-        </h1>
-        <p style={{ font: 'var(--t-body)', color: 'var(--ink-3)', margin: '0 auto', maxWidth: 560 }}>
-          From daily tracking to real medical consultations, built around how your cycle actually feels, not a spreadsheet pretending to be one.
-        </p>
-      </div>
-
-      {/* ONLY IN NURA — flagship differentiators */}
-      <div className="container" style={{ padding: '52px 32px 12px' }}>
-        <div style={{ background: 'var(--surface-dark)', borderRadius: 'var(--radius-lg)', padding: '48px 36px' }}>
-          <div style={{ textAlign: 'center', maxWidth: 620, margin: '0 auto 40px' }}>
-            <div className="eyebrow" style={{ marginBottom: 16, color: 'var(--gold)' }}>Why Nura is different</div>
-            <h2 style={{ font: 'var(--t-h2)', color: '#fff', margin: '0 0 12px', letterSpacing: '-0.01em' }}>
-              Not just another period tracker
-            </h2>
-            <p style={{ font: 'var(--t-body)', color: 'rgba(255,255,255,0.65)', margin: 0 }}>
-              These three don’t show up in most period apps at all, and every one of them, along with your predictions, insights, and AI chat, draws on the same personalization engine built from your own logged history.
-            </p>
-          </div>
-          <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: 20 }}>
-            {uniqueHighlights.map((f) => (
-              <div key={f.title} style={{ background: 'rgba(255,255,255,0.06)', border: '1px solid rgba(255,255,255,0.12)', borderRadius: 16, padding: 26, flex: '0 1 300px', maxWidth: 340 }}>
-                <span style={{ display: 'inline-block', font: 'var(--t-micro)', color: 'var(--surface-dark)', background: 'var(--gold)', borderRadius: 999, padding: '4px 11px', marginBottom: 16 }}>
-                  {f.badge}
-                </span>
-                <div style={{ width: 40, height: 40, borderRadius: 11, background: 'rgba(255,255,255,0.12)', display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: 14 }}>
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none">{f.icon}</svg>
-                </div>
-                <h3 style={{ font: 'var(--t-title)', color: '#fff', margin: '0 0 8px' }}>
-                  {f.title} {f.premium && <span className="premium-tag">Premium</span>}
-                </h3>
-                <p style={{ font: 'var(--t-body-sm)', color: 'rgba(255,255,255,0.7)', margin: 0 }}>{f.body}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </div>
+      <Nav overDark />
+      <OnlyInNura />
 
       <FeatureRow
         eyebrow="Cycle tracking"
         title="Cycle & symptom tracking that takes seconds"
         body="Log flow, mood, symptoms, sleep, and more with one tap. Nura learns your rhythm and predicts your next period, fertile window, and ovulation, with growing accuracy over time."
         tags={['Interactive calendar', 'Smart predictions', 'Irregular cycle detection']}
-        img={screenHome}
-        alt="Cycle dashboard"
+        screen="track"
+        alt="Nura’s tracker showing cycle day 12"
       />
 
       <FeatureRow
@@ -261,7 +180,7 @@ export default function Features() {
         title="A private health assistant, available 24×7"
         body="Ask anything about your body, by voice or text, in your own language. Nura explains symptoms, lab values, and medical terms in plain language, and can log data, update your cycle, or read articles aloud on request."
         tags={['Voice & text', 'Multilingual', 'Anonymous by default']}
-        img={screenBuddy}
+        screen="ask"
         alt="AI health assistant"
         reversed
       />
@@ -271,8 +190,8 @@ export default function Features() {
         title="Real answers from real clinicians, when you need them"
         body="Book private video consultations, with chat, with registered gynaecologists directly in the app. Pair that with a health library covering PCOS, endometriosis, pregnancy, and more, with articles in 11 languages and read-aloud."
         tags={['Verified clinicians', 'Secure payments', 'Consultation history']}
-        img={screenInsights}
-        alt="Health insights"
+        screen="doctor"
+        alt="Picking a time for a video call"
       />
 
       <FeatureRow
@@ -280,8 +199,8 @@ export default function Features() {
         title="Wellness that grows with you and the people you choose"
         body="Daily logging and healthy habits grow a tree in your personal Forest. With Premium, invite a partner into a permission-based space where they get gentle context and care reminders, never your raw data, unless you choose to share it."
         tags={['Gamified wellness', 'Streaks & rewards', 'Permission-based sharing']}
-        img={screenWellbeing}
-        alt="Wellbeing and forest"
+        screen="forest"
+        alt="A tree in bloom in the Nura Forest"
         reversed
       />
 
@@ -353,24 +272,7 @@ export default function Features() {
         <p style={{ font: 'var(--t-body-sm)', color: 'rgba(255,255,255,0.6)', margin: '0 0 28px' }}>
           Core tracking, predictions, and daily insights are free, always. Deeper features unlock one at a time, or all together with Premium. <Link to="/pricing" style={{ color: '#fff', textDecoration: 'underline' }}>See pricing →</Link>
         </p>
-        <div style={{ display: 'flex', justifyContent: 'center', flexWrap: 'wrap', gap: 14 }}>
-          <GooglePlayButton
-            url={ANDROID_PLAY_STORE_URL}
-            theme="light"
-            title="Download for"
-            width={210}
-            height={58}
-            className="store-badge store-badge--light"
-          />
-          <AppStoreButton
-            url="#"
-            theme="dark"
-            title="Coming soon on"
-            width={210}
-            height={58}
-            className="store-badge store-badge--outline store-badge--disabled"
-          />
-        </div>
+        <GetApp onDark />
       </div>
 
       <Footer />

@@ -34,7 +34,7 @@ function Countdown({ target }) {
   return (
     <div className="tg-overlay" role="status" aria-live="assertive">
       <div style={{ textAlign: 'center' }}>
-        <div style={{ font: '900 22px/1 var(--font-display)', color: '#fff', marginBottom: 10 }}>Get ready!</div>
+        <div style={{ font: '700 22px/1 var(--font-display)', color: '#fff', marginBottom: 10 }}>Get ready!</div>
         <div key={n} className="tg-big-count">
           {n > 0 ? n : 'GO!'}
         </div>

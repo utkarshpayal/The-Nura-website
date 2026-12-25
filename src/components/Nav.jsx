@@ -15,7 +15,9 @@ const LINKS = [
   { to: '/download', label: 'Download' },
 ];
 
-export default function Nav() {
+// `overDark`: the page opens on a dark hero, so the bar is clear with white
+// links until it scrolls.
+export default function Nav({ overDark = false }) {
   const { pathname } = useLocation();
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
@@ -38,18 +40,21 @@ export default function Nav() {
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
+  const clear = overDark && !scrolled && !open;
+
   return (
     <div
+      className={clear ? 'nav--clear' : ''}
       style={{
         position: 'sticky',
         top: 0,
         zIndex: 50,
-        background: 'rgba(252,250,251,0.86)',
-        backdropFilter: 'saturate(160%) blur(12px)',
-        WebkitBackdropFilter: 'saturate(160%) blur(12px)',
+        background: clear ? 'transparent' : 'rgba(252,250,251,0.86)',
+        backdropFilter: clear ? 'none' : 'saturate(160%) blur(12px)',
+        WebkitBackdropFilter: clear ? 'none' : 'saturate(160%) blur(12px)',
         borderBottom: `1px solid ${scrolled ? 'var(--line)' : 'transparent'}`,
         boxShadow: scrolled ? '0 6px 20px rgba(30, 24, 35, 0.05)' : 'none',
-        transition: 'box-shadow .25s ease, border-color .25s ease',
+        transition: 'background .25s ease, box-shadow .25s ease, border-color .25s ease',
       }}
     >
       <div
@@ -62,8 +67,7 @@ export default function Nav() {
         }}
       >
         <Link to="/" aria-label="Nura home" style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-          <Logo size={44} />
-          <span style={{ font: "800 23px/1 var(--font-display)", letterSpacing: '-0.02em', color: 'var(--logo-pink)' }}>The Nura</span>
+          <Logo size={42} full />
         </Link>
 
         <div className="nav-desktop-links" style={{ alignItems: 'center', gap: 30 }}>

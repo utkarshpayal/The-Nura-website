@@ -51,7 +51,7 @@ function JoinPanel({ code, preselectTeam }) {
       <div className="tg-center">
         <div className="tg-card" style={{ maxWidth: 440 }}>
           <div style={{ fontSize: 46 }}>{preview.error === 'missing' ? '🔍' : '📡'}</div>
-          <h2 style={{ font: '900 24px/1.2 var(--font-display)', margin: '8px 0' }}>
+          <h2 style={{ font: '700 24px/1.2 var(--font-display)', margin: '8px 0' }}>
             {preview.error === 'missing' ? 'Room not found' : 'Can’t reach the game server'}
           </h2>
           <p className="tg-hint">
@@ -100,7 +100,7 @@ function JoinPanel({ code, preselectTeam }) {
     <div style={{ maxWidth: 620, margin: '10px auto 60px' }}>
       <div className="tg-card">
         <span className="tg-pill">{room.code}</span>
-        <h1 style={{ font: '900 clamp(28px,4vw,36px)/1.1 var(--font-display)', margin: '12px 0 6px' }}>
+        <h1 style={{ font: '700 clamp(28px,4vw,36px)/1.1 var(--font-display)', margin: '12px 0 6px' }}>
           You’re invited to Nura Together
         </h1>
         <p className="tg-hint" style={{ fontSize: 15 }}>
@@ -149,7 +149,7 @@ function JoinPanel({ code, preselectTeam }) {
                     style={{ textAlign: 'left', padding: 14, borderRadius: 14 }}
                     onClick={() => setTeamChoice('new')}
                   >
-                    ➕ Start a new couple
+                    Start a new couple
                   </button>
                 )}
               </div>
@@ -199,7 +199,7 @@ function InviteButtons({ code, teamId, label }) {
           }
         }}
       >
-        {copied ? '✓ Copied' : `🔗 ${label || 'Copy link'}`}
+        {copied ? '✓ Copied' : label || 'Copy link'}
       </button>
       <a className="tg-btn tg-btn-sm tg-btn-mint" href={whatsappUrl(text)} target="_blank" rel="noreferrer">
         WhatsApp
@@ -252,7 +252,7 @@ function TeamCard({ team, room, playerId, myTeamId }) {
                 {p.id === playerId && ' (you)'}
               </div>
               <div className="tg-seat-sub">
-                {room.hostId === p.id ? '👑 Host · ' : ''}
+                {room.hostId === p.id ? 'Host · ' : ''}
                 {p.connected ? 'Online' : 'Reconnecting…'}
               </div>
             </div>
@@ -314,11 +314,11 @@ function Lobby({ room, playerId }) {
                 ? `Daily challenge · ${room.gameTitle}`
                 : room.gameTitle}
           </span>
-          <h1 style={{ font: '900 clamp(28px,4vw,40px)/1.1 var(--font-display)', margin: '4px 0 0' }}>
+          <h1 style={{ font: '700 clamp(28px,4vw,40px)/1.1 var(--font-display)', margin: '4px 0 0' }}>
             Waiting lobby
           </h1>
           <p className="tg-hint" style={{ fontSize: 15, margin: '4px 0 0' }}>
-            {room.teams.length} of {room.maxCouples} couples · {room.isPublic ? '🌍 Open to random couples' : '🔒 Invite only'}
+            {room.teams.length} of {room.maxCouples} couples · {room.isPublic ? 'Open to random couples' : 'Invite only'}
           </p>
         </div>
         <div className="tg-room-share">
@@ -339,8 +339,7 @@ function Lobby({ room, playerId }) {
         {empties > 0 && (
           <div className="tg-team-empty-slot">
             <div>
-              <div style={{ fontSize: 34 }}>💌</div>
-              <b style={{ font: '900 17px/1.3 var(--font-display)', color: 'var(--ink)' }}>{empties === 1 ? 'Room for 1 more couple' : `Room for ${empties} more couples`}</b>
+              <b style={{ font: '700 17px/1.3 var(--font-display)', color: 'var(--ink)' }}>{empties === 1 ? 'Room for 1 more couple' : `Room for ${empties} more couples`}</b>
               <p className="tg-hint" style={{ margin: '4px 0 10px' }}>Share the code {room.code} or send the invite link.</p>
               {myTeam && myTeam.players.filter(Boolean).length > 1 && (
                 <button type="button" className="tg-btn tg-btn-sm tg-btn-light" onClick={() => client.request('switch_team', {})}>
@@ -354,7 +353,7 @@ function Lobby({ room, playerId }) {
 
       {isHost && (
         <div className="tg-card" style={{ marginTop: 16, display: 'flex', gap: 16, flexWrap: 'wrap', alignItems: 'center' }}>
-          <b style={{ font: '900 16px/1 var(--font-display)' }}>👑 Host controls</b>
+          <b style={{ font: '700 16px/1 var(--font-display)' }}>Host controls</b>
           <div className="tg-chip-row">
             {[2, 3, 4].map((n) => (
               <button
@@ -371,10 +370,10 @@ function Lobby({ room, playerId }) {
           </div>
           <div className="tg-chip-row">
             <button type="button" className="tg-chip" aria-pressed={!room.isPublic} onClick={() => client.request('update_settings', { isPublic: false })}>
-              🔒 Invite only
+              Invite only
             </button>
             <button type="button" className="tg-chip" aria-pressed={room.isPublic} onClick={() => client.request('update_settings', { isPublic: true })}>
-              🌍 Open to random couples
+              Open to random couples
             </button>
           </div>
         </div>
@@ -405,7 +404,7 @@ function Lobby({ room, playerId }) {
         )}
         {isHost && (
           <button type="button" className="tg-btn tg-btn-primary" disabled={!room.canStart.ok || busy} onClick={start}>
-            {busy ? 'Starting…' : '▶ Start match'}
+            {busy ? 'Starting…' : 'Start match'}
           </button>
         )}
       </div>
@@ -439,7 +438,7 @@ export default function TogetherRoom() {
           <TopBar />
           <div className="tg-center">
             <div>
-              <h1 style={{ font: '900 28px/1.2 var(--font-display)' }}>That doesn’t look like a room code</h1>
+              <h1 style={{ font: '700 28px/1.2 var(--font-display)' }}>That doesn’t look like a room code</h1>
               <Link to="/together" className="tg-btn tg-btn-primary">Back to Nura Together</Link>
             </div>
           </div>

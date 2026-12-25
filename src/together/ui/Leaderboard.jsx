@@ -30,7 +30,7 @@ export default function Leaderboard() {
   return (
     <div className="tg-lb">
       <div className="tg-section-head" style={{ marginBottom: 10 }}>
-        <h2 style={{ font: '900 26px/1.1 var(--font-display)' }}>🏆 Leaderboard</h2>
+        <h2 style={{ font: '700 26px/1.1 var(--font-display)' }}>Leaderboard</h2>
       </div>
       <div className="tg-chip-row" style={{ marginBottom: 10 }}>
         {TABS.map(([id, label]) => (
@@ -50,13 +50,11 @@ export default function Leaderboard() {
         </div>
       ) : state.error ? (
         <div className="tg-empty">
-          <span style={{ fontSize: 32 }}>📡</span>
           <b>Couldn’t load the leaderboard</b>
           Check your connection and try again.
         </div>
       ) : rows.length === 0 ? (
         <div className="tg-empty">
-          <span style={{ fontSize: 32 }}>🥇</span>
           <b>No couples here yet</b>
           Finish a match and your couple could be first.
         </div>
@@ -72,7 +70,7 @@ export default function Leaderboard() {
                 <small>{(r.playerNames || []).join(' & ')}</small>
               </span>
               <span className="tg-lb-num">
-                {tab === 'challenge' ? '' : `${r.wins} 🏆`}
+                {tab === 'challenge' ? '' : `${r.wins} won`}
                 <small>{tab === 'challenge' ? `${r.plays} plays` : `${r.matches} played`}</small>
               </span>
               <span className="tg-lb-num" style={{ minWidth: 64 }}>
