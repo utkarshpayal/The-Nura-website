@@ -60,7 +60,7 @@ const sections = [
       {
         icon: 'file',
         title: 'Medical documents stay private',
-        body: 'Lab reports and prescriptions go to private, encrypted storage that is never public. Each time you open one, the app gets a link that stops working after 10 minutes, and PDFs open on your phone, never in an online viewer.',
+        body: 'Lab reports and prescriptions go to private, encrypted storage that is never public. Each time you open one, the app gets a link that stops working after 10 minutes, and PDFs open on your phone, never in an online viewer. A prescription from a Nura doctor also has a QR code, so whoever you show it to can check it is genuine. They see the doctor, the medicines and your initials.',
       },
     ],
   },

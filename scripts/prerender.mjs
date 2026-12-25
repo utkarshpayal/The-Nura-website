@@ -58,10 +58,10 @@ async function write(url, file = fileFor(url)) {
 // The plain app first, before index.html is overwritten with the home page.
 await fs.writeFile(path.join(dist, '_shell.html'), template);
 
-// /app only bounces a shared link into the app (it reads window while
-// rendering) and /together is a live game over a socket: both get the plain
-// app, kept out of search results.
-const CLIENT_ONLY = new Set(['/app', '/together']);
+// /app only bounces a shared link into the app and /verify checks the code
+// after its # (both read window while rendering), and /together is a live game
+// over a socket: they get the plain app, kept out of search results.
+const CLIENT_ONLY = new Set(['/app', '/together', '/verify']);
 const noindexShell = template.replace('</head>', '    <meta name="robots" content="noindex" />\n  </head>');
 
 const staticRoutes = Object.keys(server.PAGES);
