@@ -156,7 +156,7 @@ function drawTile(ctx, ch, c, r, level, s) {
         }
       }
       ctx.fillStyle = '#2a1830';
-      ctx.font = '900 11px Nunito, system-ui';
+      ctx.font = '900 11px Manrope, system-ui';
       ctx.textAlign = 'left';
       ctx.fillText('FINISH', x - 4, y - 16);
       break;
@@ -191,7 +191,7 @@ function drawTile(ctx, ch, c, r, level, s) {
       ctx.fill();
       if (s.showHints) {
         ctx.fillStyle = 'rgba(42,24,48,.75)';
-        ctx.font = '800 10px Nunito, system-ui';
+        ctx.font = '800 10px Manrope, system-ui';
         ctx.textAlign = 'center';
         ctx.fillText(active ? 'HOLDING ✓' : 'STAND HERE', x + TILE / 2, y + 6);
       }
@@ -216,7 +216,7 @@ function drawTile(ctx, ch, c, r, level, s) {
       ctx.restore();
       if (s.showHints) {
         ctx.fillStyle = 'rgba(42,24,48,.75)';
-        ctx.font = '800 10px Nunito, system-ui';
+        ctx.font = '800 10px Manrope, system-ui';
         ctx.textAlign = 'center';
         ctx.fillText(s.touch ? 'PULL' : 'PULL (E)', x + TILE / 2, y - 22);
       }
@@ -288,7 +288,7 @@ function drawRunner(ctx, r, time) {
     ctx.stroke();
   }
   if (!ghost && name) {
-    ctx.font = '800 11px Nunito, system-ui';
+    ctx.font = '800 11px Manrope, system-ui';
     const w = ctx.measureText(name).width + 10;
     ctx.fillStyle = me ? '#2a1830' : 'rgba(42,24,48,.7)';
     roundRect(ctx, x + PLAYER_W / 2 - w / 2, y - 24, w, 15, 6);

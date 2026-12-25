@@ -2,8 +2,7 @@ import { useState } from 'react';
 import Nav from '../components/Nav';
 import Footer from '../components/Footer';
 import useReveal from '../hooks/useReveal';
-import { GooglePlayButton, AppStoreButton } from 'react-mobile-app-button';
-import { ANDROID_PLAY_STORE_URL } from '../constants';
+import GetApp from '../components/GetApp';
 import usePageSeo from '../hooks/usePageSeo';
 
 const faqData = [
@@ -123,24 +122,7 @@ export default function Privacy() {
       {/* CTA */}
       <div style={{ background: 'var(--surface-dark)', padding: '76px 32px', textAlign: 'center' }}>
         <h2 style={{ font: 'var(--t-h2)', color: '#fff', margin: '0 0 28px', letterSpacing: '-0.01em' }}>Track with confidence</h2>
-        <div style={{ display: 'flex', justifyContent: 'center', flexWrap: 'wrap', gap: 14 }}>
-          <GooglePlayButton
-            url={ANDROID_PLAY_STORE_URL}
-            theme="light"
-            title="Download for"
-            width={210}
-            height={58}
-            className="store-badge store-badge--light"
-          />
-          <AppStoreButton
-            url="#"
-            theme="dark"
-            title="Coming soon on"
-            width={210}
-            height={58}
-            className="store-badge store-badge--outline store-badge--disabled"
-          />
-        </div>
+        <GetApp onDark />
       </div>
 
       <Footer />

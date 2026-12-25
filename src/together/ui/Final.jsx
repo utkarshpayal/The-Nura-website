@@ -147,7 +147,7 @@ export default function Final({ room, playerId }) {
                   <small>Couple level</small>
                 </div>
                 <div className="tg-stat">
-                  <b>🔥 {myStats.winStreak}</b>
+                  <b>{myStats.winStreak}</b>
                   <small>Win streak</small>
                 </div>
                 <div className="tg-stat">
@@ -173,7 +173,7 @@ export default function Final({ room, playerId }) {
 
       <div className="tg-two" style={{ marginTop: 18, alignItems: 'start' }}>
         <div className="tg-card">
-          <h2 style={{ font: '900 22px/1.2 var(--font-display)', margin: '0 0 12px' }}>Final standings</h2>
+          <h2 style={{ font: '700 22px/1.2 var(--font-display)', margin: '0 0 12px' }}>Final standings</h2>
           {standings.map((s, i) => (
             <div
               key={s.teamId}
@@ -190,10 +190,10 @@ export default function Final({ room, playerId }) {
           ))}
         </div>
         <div className="tg-card">
-          <h2 style={{ font: '900 22px/1.2 var(--font-display)', margin: '0 0 12px' }}>Round by round</h2>
+          <h2 style={{ font: '700 22px/1.2 var(--font-display)', margin: '0 0 12px' }}>Round by round</h2>
           {(result.rounds || []).map((r, idx) => (
             <div key={idx} style={{ marginBottom: 12 }}>
-              <b style={{ font: '800 15px/1.4 var(--font-display)' }}>
+              <b style={{ font: '700 15px/1.4 var(--font-display)' }}>
                 {idx + 1}. {gameById(r.gameId)?.title || r.gameId}
               </b>
               {r.rows.map((row) => {
@@ -219,7 +219,7 @@ export default function Final({ room, playerId }) {
           {room.format === 'tournament' ? 'Same couples, new tournament.' : 'Same couples, one more round.'} Everyone gets a fresh start.
         </span>
         <button type="button" className="tg-btn tg-btn-primary" onClick={rematch} disabled={busy}>
-          🔁 Rematch
+          Rematch
         </button>
       </div>
     </div>

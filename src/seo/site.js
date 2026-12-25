@@ -40,8 +40,8 @@ export const PAGES = {
       'Period tracking, predictions and safety guidance are free. Nura Premium is paid ahead for 30 days or a year, with no auto-renewal.',
   },
   '/download': {
-    title: 'Download Nura: Free Period Tracker App for Android | Nura',
-    description: 'Get Nura free on Google Play for Android 10 and above: period and ovulation tracking, AI health answers and doctor consultations. iOS is coming soon.',
+    title: 'Download Nura: Free Period Tracker for Android & iPhone',
+    description: 'Get Nura free: from Google Play on Android, or from app.thenura.care on iPhone. Period and ovulation tracking, AI health answers and doctor consultations.',
   },
   '/privacy': {
     title: 'Privacy: Your Health Data Stays Yours | Nura',

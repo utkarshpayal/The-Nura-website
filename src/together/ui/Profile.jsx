@@ -28,7 +28,6 @@ export default function Profile() {
   if (!couples.length) {
     return (
       <div className="tg-empty">
-        <span style={{ fontSize: 36 }}>💞</span>
         <b>No matches yet</b>
         Finish a match with your partner and your couple’s XP, level and win streak show up here.
       </div>
@@ -39,7 +38,7 @@ export default function Profile() {
       {couples.map((c) => (
         <div key={c.teamName + c.lastPlayedAt} className="tg-card" style={{ padding: 16 }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', gap: 8, alignItems: 'baseline' }}>
-            <b style={{ font: '900 19px/1.2 var(--font-display)' }}>{c.teamName}</b>
+            <b style={{ font: '700 19px/1.2 var(--font-display)' }}>{c.teamName}</b>
             <span className="tg-pill">Level {c.level}</span>
           </div>
           <div className="tg-hint" style={{ marginBottom: 10 }}>
@@ -52,10 +51,10 @@ export default function Profile() {
             {c.xp} XP · {c.nextLevelAt - c.intoLevel} XP to level {c.level + 1}
           </div>
           <div className="tg-meta">
-            <span>🏆 {c.wins} wins</span>
-            <span>🎮 {c.matches} matches</span>
-            <span>🔥 Streak {c.winStreak}</span>
-            <span>⭐ Best {c.bestWinStreak}</span>
+            <span>{c.wins} wins</span>
+            <span>{c.matches} matches</span>
+            <span>Streak {c.winStreak}</span>
+            <span>Best {c.bestWinStreak}</span>
           </div>
         </div>
       ))}

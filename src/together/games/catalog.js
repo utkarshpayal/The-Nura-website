@@ -12,7 +12,6 @@ export const GAME_LIST = [
     players: '2 per couple',
     duration: '75 sec',
     difficulty: 'Medium',
-    color: '#ffe3d3',
   },
   {
     id: 'kitchen-chaos',
@@ -22,7 +21,6 @@ export const GAME_LIST = [
     players: '2 per couple',
     duration: '70 sec',
     difficulty: 'Chaotic',
-    color: '#fff0c4',
   },
   {
     id: 'partner-detective',
@@ -32,7 +30,6 @@ export const GAME_LIST = [
     players: '2 per couple',
     duration: '75 sec',
     difficulty: 'Brainy',
-    color: '#e6e0ff',
   },
 ];
 
@@ -101,11 +98,6 @@ export const ROLES = {
     },
   ],
 };
-
-export const FORMATS = [
-  { id: 'tournament', label: 'Tournament', sub: '3 rounds: Dash, Kitchen, Detective' },
-  { id: 'single', label: 'Single game', sub: 'One round of the game you pick' },
-];
 
 export const REACTIONS = ['❤️', '😂', '🔥', '👏', '😎', 'GG'];
 export const PINGS = [

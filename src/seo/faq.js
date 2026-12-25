@@ -12,7 +12,7 @@ export const FAQ_GROUPS = [
       },
       {
         q: 'Which devices are supported?',
-        a: 'Android 10 and above is available now on Google Play. The iOS app is coming soon.',
+        a: 'Android 10 and above, from Google Play. On iPhone and iPad, open app.thenura.care in Safari, tap Share, then Add to Home Screen. You can also use Nura in any modern browser at app.thenura.care.',
       },
       {
         q: 'What languages does Nura support?',

@@ -79,7 +79,7 @@ export default function PartnerDetective({ match, myTeam, slot }) {
       <div className="tg-center" style={{ color: '#fff' }}>
         <div>
           <div style={{ fontSize: 64 }}>🕵️‍♀️🕵️</div>
-          <h2 style={{ font: '900 32px/1.1 var(--font-display)', margin: '10px 0' }}>Every case closed!</h2>
+          <h2 style={{ font: '700 32px/1.1 var(--font-display)', margin: '10px 0' }}>Every case closed!</h2>
           <p style={{ opacity: 0.8 }}>
             {me.solved} of {me.totalClues} solved · {me.score} points. Waiting for the other couples…
           </p>
@@ -186,7 +186,7 @@ export default function PartnerDetective({ match, myTeam, slot }) {
             <>
               <span className="tg-hint">{partner?.name || 'Your partner'} picked</span>
               <span className="tg-d-pick">{me.mark.e}</span>
-              <b style={{ font: '900 22px/1.2 var(--font-display)' }}>{me.mark.name}</b>
+              <b style={{ font: '700 22px/1.2 var(--font-display)' }}>{me.mark.name}</b>
               <div style={{ display: 'grid', gap: 10, width: '100%', marginTop: 8 }}>
                 <button
                   type="button"
@@ -204,7 +204,7 @@ export default function PartnerDetective({ match, myTeam, slot }) {
           ) : (
             <>
               <span className="tg-d-pick" style={{ opacity: 0.35 }}>❔</span>
-              <b style={{ font: '900 18px/1.3 var(--font-display)' }}>Waiting for {partner?.name || 'your partner'} to pick something</b>
+              <b style={{ font: '700 18px/1.3 var(--font-display)' }}>Waiting for {partner?.name || 'your partner'} to pick something</b>
               <span className="tg-hint">Their pick shows up here for you to check.</span>
             </>
           )}

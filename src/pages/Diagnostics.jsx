@@ -586,7 +586,7 @@ export default function Diagnostics() {
                 {trendPoints.map((p) => (
                   <g key={p.label}>
                     <circle cx={p.x} cy={p.y} r="4" fill="var(--surface)" stroke="var(--teal)" strokeWidth="2.5" />
-                    <text x={p.x} y="86" textAnchor="middle" fontSize="9" fill="var(--ink-4)" fontFamily="Nunito Sans, sans-serif" fontWeight="600">
+                    <text x={p.x} y="86" textAnchor="middle" fontSize="9" fill="var(--ink-4)" fontFamily="Manrope, sans-serif" fontWeight="600">
                       {p.label}
                     </text>
                   </g>
